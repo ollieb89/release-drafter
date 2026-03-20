@@ -1,0 +1,43 @@
+name: 'Release Drafter'
+description: 'Auto-draft GitHub releases from merged PRs using conventional commit categories'
+author: 'ollieb89'
+
+branding:
+  icon: 'package'
+  color: 'purple'
+
+inputs:
+  token:
+    description: 'GitHub token'
+    required: false
+    default: ${{ github.token }}
+  config-path:
+    description: 'Path to release drafter config'
+    required: false
+    default: '.github/release-drafter.yml'
+  publish:
+    description: 'Publish the release (not just draft)'
+    required: false
+    default: 'false'
+  tag-prefix:
+    description: 'Prefix for version tag (e.g. v)'
+    required: false
+    default: 'v'
+  bump:
+    description: 'Version bump type override: major, minor, patch (auto-detected if empty)'
+    required: false
+    default: ''
+
+outputs:
+  release-id:
+    description: 'ID of the created/updated draft release'
+  release-url:
+    description: 'URL of the draft release'
+  next-version:
+    description: 'The calculated next version'
+  release-body:
+    description: 'The generated release notes body'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

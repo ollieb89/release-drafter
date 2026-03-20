@@ -1,0 +1,39 @@
+# Release Drafter Config — place at .github/release-drafter.yml in your repo
+
+categories:
+  - title: '🚀 Features'
+    labels: [feature, enhancement]
+    types: [feat]
+  - title: '🐛 Bug Fixes'
+    labels: [bug, fix]
+    types: [fix]
+  - title: '⚡ Performance'
+    labels: [performance]
+    types: [perf]
+  - title: '📚 Documentation'
+    labels: [documentation, docs]
+    types: [docs]
+  - title: '🔧 Maintenance'
+    labels: [chore, dependencies, ci/cd]
+    types: [chore, ci, build, refactor, style]
+  - title: '🧪 Tests'
+    labels: [test]
+    types: [test]
+
+template: |
+  ## What's Changed
+
+  $CHANGES
+
+  **Full Changelog**: $COMPARE_URL
+
+version_resolver:
+  major:
+    labels: [breaking, major]
+  minor:
+    labels: [feature, enhancement]
+    types: [feat]
+  patch:
+    labels: [bug, fix, chore, docs]
+    types: [fix, perf, docs, chore, ci, build, refactor, style, test]
+  default: patch
