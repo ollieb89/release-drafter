@@ -1,0 +1,12 @@
+name: Workflow Guardian
+on:
+  push:
+    branches: [main]
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify required files
+        run: |
+          test -f action.yml && test -f README.md && test -f LICENSE && echo "All files present ✅" || exit 1
